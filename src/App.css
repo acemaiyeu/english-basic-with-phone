@@ -17,7 +17,7 @@
     padding: 2rem 0px;
     text-align: center;
     overflow: hidden;
-    overflow-y: auto;
+    /* overflow-y: auto; */
 }
 .spin{
   width: 100%;

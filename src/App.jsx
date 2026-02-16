@@ -25,6 +25,7 @@ import About from './components/About.jsx'
 import Terms from './components/Terms.jsx'
 import InspectionPolicy from './components/InspectionPolicy.jsx'
 import Policy from './components/Policy.jsx'
+import { showDynamic } from './app/ComponentSupport/functions.js'
 
 function App() {
   const profile = useSelector((state) => state.profile)
@@ -63,17 +64,17 @@ function App() {
 
   useEffect(() => {
       toast.warning("Web hiện tại chỉ demo chưa vận hành trực tiếp!")
+      showDynamic(dispatch, "Web hiện tại chỉ demo chưa vận hành trực tiếp")
   }, [])
   return (
-    <div className={`${isAdminPage ? 'page-admin' : ''}`}>
+    <div className={`${isAdminPage ? 'page-admin' : ''}`} style={{height: "100%"}}>
        <ToastContainer position="top-right" style={{ top: "50px" }}/>
-      {isAdminPage ? (!isLoginAdminPage ?  <MenuAdmin /> : <></>) : <Header />}
       {/* <Header /> */}
       <div 
       // style={{ padding: '20px', maxWidth: '1200px', margin: '0 auto' }}
-      style={{paddingLeft: '10px',paddingRight: '10px'}}
+      style={{height: '100%'}}
       >
-        <DynamicIsland />
+        {/* <DynamicIsland /> */}
         <Routes>
           <Route path="/" element={<Home />} />
           {/* <Route path="/cart" element={<CartPage />} /> */}
@@ -104,7 +105,6 @@ function App() {
         <audio controls id="audio" style={{opacity: '0'}}>
             <source  src={notifi_sound} type="audio/ogg"/>
         </audio>
-       <Footer />
       </div>
     </div>
   )

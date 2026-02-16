@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { resetDynamic } from '../../app/features/dynamicIslandSlice'; // Đường dẫn tới file slice của bạn
 import '../../style/DynamicIsland.css';
 
-const DynamicIsland = () => {
+const DynamicIsland = (isFullscreen) => {
   const dispatch = useDispatch();
   const { content, notifi } = useSelector((state) => state.dynamic);
   const [isActive, setIsActive] = useState(false);
@@ -25,13 +25,11 @@ const DynamicIsland = () => {
       return () => clearTimeout(timer);
     }
   }, [content, dispatch]);
-
-
   return (
 
-    <div className="di-wrapper">
+    <div className={`${isFullscreen?.isFullscreen ? 'di-wrapper-fullcreen' : 'di-wrapper'}`}>
       {/* Chỉ Render CSS class dựa trên biến isActive */}
-      <div className={`di-island ${isActive ? 'di-active' : 'di-hidden'}`}>
+      <div className={`di-island ${isActive ? ( isFullscreen?.isFullscreen ? 'di-active-fullscreen': 'di-active') : 'di-hidden'}`}>
         {isActive ? (
           <div className="di-content">
             <div className="di-icon-bg">
@@ -40,13 +38,13 @@ const DynamicIsland = () => {
             </div>
             <div className="di-text-stack">
               {/* {notifi && <small className="di-title">{notifi}</small>} */}
-              <p className="di-text">{content}</p>
+              <p className={`${isFullscreen?.isFullscreen ? 'di-text-fullscreen' : 'di-text'}`}>{content}</p>
             </div>
           </div>
         ) : 
          <div className="di-content">
             <div className="di-text-stack">
-              <p className="di-text"><span>Almo Review</span></p>
+              <p className="di-text"><span></span></p>
             </div>
           </div>
           }
